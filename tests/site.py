@@ -222,7 +222,7 @@ with sync_playwright() as p:
     check("the template and its language", got and (got[0]["body"]["template"], got[0]["body"]["language"]) == ("website_message", "ar"), got)
     log = pathlib.Path("/srv/site/administrator/logs/plg_system_arabybotchat.php")
     written = log.read_text() if log.exists() else ""
-    check("a refusal is written in the log", "The message to 9665…000 was not sent. ArabyBot answered HTTP 400." in written, written)
+    check("a refusal is written in the log", "The message to 9665…000 was not sent. ArabyBot answered HTTP 400. Not allowed with" in written, written)
     check("without the key, the number or the message", not any(secret in written for secret in ("abk_test", "966501234000", "Friday", "sara@")), written)
     save(provider="meta", meta_token="EAAtest", phone_number_id="106540352242922", to="+20 100 123 4567")
     write("Second")

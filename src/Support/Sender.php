@@ -88,7 +88,7 @@ final class Sender
         }
 
         $said   = json_decode((string) $answer->getBody(), true);
-        $reason = $said['error']['message'] ?? $said['error_code'] ?? '';
+        $reason = $said['error']['message'] ?? $said['message_en'] ?? $said['message'] ?? $said['error_code'] ?? '';
         // Meta repeats the token in some of its errors.
         $reason = \is_string($reason) ? str_replace($token, '…', $reason) : '';
 

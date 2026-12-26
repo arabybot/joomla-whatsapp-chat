@@ -12,7 +12,10 @@ class Api(BaseHTTPRequestHandler):
         sent.append({"path": self.path, "key": key, "body": body})
         json.dump(sent, open("/tmp/sent.json", "w"))
         refused = body["to"].endswith("000")
-        answer = {"error": {"message": f"Not allowed with {key}"}} if refused else {"success": True}
+        answer = {"success": True}
+        if refused:
+            answer = {"success": False, "error_code": "NOT_ALLOWED", "message": "غير مسموح", "message_en": f"Not allowed with {key}"} \
+                if self.path == "/messages/template" else {"error": {"message": f"Not allowed with {key}"}}
         self.send_response(400 if refused else 200)
         self.send_header("Content-Type", "application/json")
         self.end_headers()
